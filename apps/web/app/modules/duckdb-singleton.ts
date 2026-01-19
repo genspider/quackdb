@@ -24,10 +24,20 @@ type MakeDBProps = {
  */
 const makeDB = async ({ logLevel = duckdb.LogLevel.DEBUG }: MakeDBProps) => {
   // Select a bundle based on browser checks
-  const JSDELIVR_BUNDLES = duckdb.getJsDelivrBundles();
+  // const JSDELIVR_BUNDLES = duckdb.getJsDelivrBundles();
+  const UNPKG_BUNDLES = {
+      mvp: {
+          mainModule: "https://unpkg.com/@duckdb/duckdb-wasm@1.29.1-dev77.0/dist/duckdb-mvp.wasm",
+          mainWorker: "https://unpkg.com/@duckdb/duckdb-wasm@1.29.1-dev77.0/dist/duckdb-browser-mvp.worker.js",
+      },
+      eh: {
+          mainModule: "https://unpkg.com/@duckdb/duckdb-wasm@1.29.1-dev77.0/dist/duckdb-eh.wasm",
+          mainWorker: "https://unpkg.com/@duckdb/duckdb-wasm@1.29.1-dev77.0/dist/duckdb-browser-eh.worker.js",
+      },
+  };
 
   // Select a bundle based on browser checks
-  const bundle = await duckdb.selectBundle(JSDELIVR_BUNDLES);
+  const bundle = await duckdb.selectBundle(UNPKG_BUNDLES);
 
   const worker_url = URL.createObjectURL(
     new Blob([`importScripts("${bundle.mainWorker}");`], {

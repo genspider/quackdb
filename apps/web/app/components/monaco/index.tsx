@@ -2,6 +2,7 @@ import MonacoEditor, {
   type Monaco,
   type EditorProps as MonacoEditorProps,
   type OnMount,
+  loader
 } from "@monaco-editor/react";
 import {
   type IDisposable,
@@ -36,6 +37,12 @@ type EditorProps = Exclude<MonacoEditorProps, "value"> & {
 export type EditorForwardedRef = {
   getEditor: () => editor.IStandaloneCodeEditor | null;
 };
+
+loader.config({
+  paths: {
+    vs: "https://unpkg.com/monaco-editor@0.52.2/min/vs",
+  },
+});
 
 const Editor = forwardRef<EditorForwardedRef, EditorProps>((props, ref) => {
   const monacoRef = useRef<Monaco | null>(null);

@@ -3,7 +3,7 @@
 // Setup your project to serve `py-worker.js`. You should also serve
 // `pyodide.js`, and all its associated `.asm.js`, `.json`,
 // and `.wasm` files as well:
-importScripts("https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js");
+importScripts("https://unpkg.com/pyodide@0.25.0/pyodide.js");
 
 async function loadPyodideAndPackages() {
   // @ts-expect-error - TODO: fix this
